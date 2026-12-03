@@ -1,6 +1,24 @@
 import { neon } from "@neondatabase/serverless";
 import { Webhook } from "svix";
 
+async function getRawBody(req) {
+  if (Buffer.isBuffer(req.body)) {
+    return req.body.toString("utf8");
+  }
+  if (typeof req.body === "string") {
+    return req.body;
+  }
+  if (typeof req[Symbol.asyncIterator] !== "function") {
+    return "";
+  }
+
+  const chunks = [];
+  for await (const chunk of req) {
+    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+  }
+  return Buffer.concat(chunks).toString("utf8");
+}
+
 export async function handleClerkWebhook(req, res) {
   if (req.method && req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -13,11 +31,7 @@ export async function handleClerkWebhook(req, res) {
     return res.status(503).json({ error: "User profile sync is not configured." });
   }
 
-  const rawBody = Buffer.isBuffer(req.body)
-    ? req.body.toString("utf8")
-    : typeof req.body === "string"
-      ? req.body
-      : "";
+  const rawBody = await getRawBody(req);
   if (!rawBody) {
     return res.status(400).json({ error: "A raw webhook request body is required." });
   }
