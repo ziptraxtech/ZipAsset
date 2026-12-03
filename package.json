@@ -12,10 +12,12 @@
   },
   "dependencies": {
     "@clerk/react": "^6.12.9",
+    "@neondatabase/serverless": "^1.2.2",
     "@vercel/analytics": "^2.0.1",
     "nodemailer": "^6.10.1",
     "react": "latest",
-    "react-dom": "latest"
+    "react-dom": "latest",
+    "svix": "^2.11.2"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.12",

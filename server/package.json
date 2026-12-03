@@ -8,9 +8,11 @@
     "dev": "node --watch index.js"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "cors": "^2.8.5",
     "dotenv": "^18.0.9",
     "express": "^4.21.0",
-    "nodemailer": "^6.10.1"
+    "nodemailer": "^6.10.1",
+    "svix": "^2.11.2"
   }
 }

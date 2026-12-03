@@ -11,6 +11,7 @@ ZipAsset is a responsive web experience for Ziptrax Cleantech Private Limited's 
 - Dedicated investment-segment views for battery storage, EV fast charging, and EV passenger fleets
 - Investor deck, About, FAQ, and contact pages
 - Optional Clerk-powered sign-in/sign-up controls
+- Optional Clerk-to-Neon sync for basic user profile details
 - Contact form that prepares a complete email draft in the visitor's default email app
 - Optional Express contact endpoint for integrations that submit enquiries through the API
 - Static legal pages for terms, privacy, risk disclosure, KYC/AML, and investor eligibility
@@ -73,6 +74,16 @@ EMAIL_PASS=your-smtp-password-or-app-password
 
 The website's contact form opens an email draft addressed to `sales@ziptrax.in`; the visitor must send it from their email app. For the optional API, `EMAIL_USER` and `EMAIL_PASS` are required for delivery. `SMTP_HOST` defaults to `smtp.gmail.com`, and `SMTP_PORT` defaults to `587`.
 For Vercel, add `SMTP_HOST`, `SMTP_PORT`, `EMAIL_USER`, and `EMAIL_PASS` under **Project Settings → Environment Variables** for each deployment environment. Never add SMTP credentials to frontend (`VITE_`) variables or commit them.
+
+### Optional Clerk profile sync to Neon
+
+The optional Clerk webhook stores only the Clerk user ID, first and last name, primary email, primary phone, profile-image URL, and sync timestamp. It does not store passwords, sign-in session tokens, payment details, or KYC documents. The handler upserts `user.created` and `user.updated` events and removes the profile row on `user.deleted`.
+
+1. Run `server/migrations/001_clerk_users.sql` in the Neon SQL Editor.
+2. Set `DATABASE_URL` to the Neon connection string and `CLERK_WEBHOOK_SIGNING_SECRET` to the signing secret for a Clerk webhook. Keep both server-side; never use `VITE_` variables or commit the secrets.
+3. In Clerk, create a webhook pointing to `https://<your-domain>/api/webhooks/clerk` and subscribe to `user.created`, `user.updated`, and `user.deleted`.
+
+For local development, set the same variables in `server/.env` and expose the local server at port 3001 through a secure webhook tunnel; configure Clerk to send events to that tunnel URL. The webhook endpoint verifies Clerk's Svix signature before writing to Neon.
 
 ## Run locally
 

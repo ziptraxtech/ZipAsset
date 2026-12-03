@@ -34,12 +34,14 @@
           <ul>
             <li>Details you submit in an enquiry, such as your name, email, phone number, company, charger or franchise interest, use case, quantity, deployment location, timeline, preferred contact method, and message.</li>
             <li>Referral and campaign details that may be included with your enquiry, such as the page you came from or campaign parameters.</li>
+            <li>If sign-in is enabled, Clerk processes account information. When profile sync is configured, Ziptrax stores your Clerk user ID, name, primary email address, primary phone number, and profile-image URL in its Neon-hosted database.</li>
             <li>Technical and usage information processed through website analytics and security services, which may include device, browser, and page interaction information.</li>
             <li>Information you choose to provide when contacting us by email or another channel.</li>
           </ul>
           <p>
             The general enquiry form is not intended for identity documents, payment details, passwords, or other sensitive personal information.
             The website does not currently collect investment KYC or AML documents through an investment onboarding flow.
+            ZipAsset does not copy passwords or sign-in session tokens into its Neon user-profile database.
           </p>
         </section>
 
@@ -58,7 +60,7 @@
           <h2>3. Sharing of Information</h2>
           <p>
             We may share relevant information with personnel handling your enquiry and with service providers who
-            support website hosting, email delivery, analytics, authentication (if enabled), security, and business operations.
+            support website hosting, email delivery, analytics, authentication (if enabled), database hosting, security, and business operations.
             We may also disclose information where required by law or needed to protect rights and safety. We do not describe
             the current website as operating an investment payment or KYC onboarding service.
           </p>
@@ -69,7 +71,8 @@
           <p>
             We retain information for as long as reasonably necessary to respond to and manage an enquiry, maintain appropriate
             business records, meet legal obligations, resolve disputes, and protect the website. Retention periods depend on
-            the information and the reason it was collected.
+            the information and the reason it was collected. When profile sync is enabled, a Clerk account deletion event removes
+            the corresponding active user-profile row from the ZipAsset database.
           </p>
         </section>
 
