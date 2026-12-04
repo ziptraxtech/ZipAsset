@@ -196,12 +196,9 @@ function InvestmentCalculator({
               </div>
             </div>
 
-            <button className="primary-button mt-8 w-full justify-center px-6 py-5 text-[1.05rem]">
-              Complete KYC first, then proceed to payments
-            </button>
-
-            <p className="mt-5 text-center text-sm text-slate-500">
-              By investing, you agree to our Terms of Service
+            <p className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900">
+              Illustrative estimate only—not an investment offer, forecast, or guarantee. No
+              investment or payment can be made through this website.
             </p>
           </div>
         </div>

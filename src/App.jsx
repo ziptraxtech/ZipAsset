@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Analytics } from "@vercel/analytics/react";
 import Header from "./components/Header";
+import InvestmentCalculator from "./components/InvestmentCalculator";
 import SegmentsGrid from "./components/SegmentsGrid";
 import Footer from "./components/Footer";
 import InvestorDeckPage from "./components/InvestorDeckPage";
@@ -50,11 +51,17 @@ function App() {
   const [route, setRoute] = useState(() => getRouteFromHash());
   const [enquirySegmentId, setEnquirySegmentId] = useState(null);
   const [enquiryFranchisePlan, setEnquiryFranchisePlan] = useState(null);
+  const [selectedSegmentId, setSelectedSegmentId] = useState("charger-60kw");
+  const [investmentAmount, setInvestmentAmount] = useState(15000);
   const [spotlightIndex, setSpotlightIndex] = useState(
     () => segments.findIndex((segment) => segment.id === "charger-60kw") ?? 0,
   );
   const [isSpotlightPaused, setIsSpotlightPaused] = useState(false);
 
+  const selectedSegment = useMemo(
+    () => segments.find((segment) => segment.id === selectedSegmentId) ?? segments[0],
+    [selectedSegmentId],
+  );
   const spotlightSegment = useMemo(
     () => segments[spotlightIndex] ?? segments[0],
     [spotlightIndex],
@@ -62,6 +69,17 @@ function App() {
 
   const marketplaceSegments = segments;
   const enquirySegment = segments.find((segment) => segment.id === enquirySegmentId);
+  const annualIncome = Math.round(investmentAmount * (selectedSegment.yieldRate / 100));
+  const monthlyIncome = Math.round(annualIncome / 12);
+
+  useEffect(() => {
+    if (
+      investmentAmount < selectedSegment.minAmount ||
+      investmentAmount > selectedSegment.maxAmount
+    ) {
+      setInvestmentAmount(selectedSegment.minAmount);
+    }
+  }, [investmentAmount, selectedSegment]);
 
   useEffect(() => {
     if (isSpotlightPaused) return undefined;
@@ -162,6 +180,9 @@ function App() {
                   <div className="hero-cta-row flex flex-wrap gap-3">
                     <a href="#marketplace" className="primary-button hero-button-primary">
                       Explore chargers
+                    </a>
+                    <a href="#calculator" className="secondary-button hero-button-secondary">
+                      Investment calculator
                     </a>
                     <a href="#contact" className="secondary-button hero-button-secondary">
                       Talk to our team
@@ -401,6 +422,34 @@ function App() {
               <SegmentsGrid
                 segments={marketplaceSegments}
                 onEnquire={handleEnquire}
+              />
+            </section>
+
+            <section id="calculator" className="mt-8 grid gap-6 sm:mt-10 sm:gap-8 xl:items-stretch xl:grid-cols-[1fr_0.72fr]">
+              <div className="glass-card flex h-full flex-col justify-center rounded-[22px] p-4 sm:rounded-[30px] sm:p-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.25em] text-cyan-700 sm:text-sm">
+                  Investment studio
+                </p>
+                <h2 className="mt-2 text-xl font-black tracking-[-0.04em] text-slate-950 sm:text-2xl md:text-3xl">
+                  Explore illustrative charger scenarios
+                </h2>
+                <p className="mt-3 text-sm leading-7 text-slate-600">
+                  Adjust the charger class and amount to preview the existing estimated-return
+                  model. All yield, risk, and return figures are illustrative assumptions, not
+                  verified performance, an available investment offer, or a promise of future
+                  returns. This website does not accept investments or payments.
+                </p>
+              </div>
+
+              <InvestmentCalculator
+                segments={segments}
+                selectedSegmentId={selectedSegmentId}
+                investmentAmount={investmentAmount}
+                selectedSegment={selectedSegment}
+                annualIncome={annualIncome}
+                monthlyIncome={monthlyIncome}
+                onSegmentChange={setSelectedSegmentId}
+                onInvestmentChange={setInvestmentAmount}
               />
             </section>
 
