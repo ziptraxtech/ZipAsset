@@ -327,7 +327,7 @@ function App() {
                   {[
                     {
                       title: "AC destination charging",
-                      body: "6 kW and 12 kW options for homes, apartments, workplaces, hotels and other long-stay parking.",
+                      body: "6 kW DC and 11 kW AC options for homes, apartments, workplaces, hotels and other long-stay parking.",
                     },
                     {
                       title: "Urban DC fast charging",
@@ -431,13 +431,12 @@ function App() {
                   Investment studio
                 </p>
                 <h2 className="mt-2 text-xl font-black tracking-[-0.04em] text-slate-950 sm:text-2xl md:text-3xl">
-                  Explore illustrative charger scenarios
+                  See how much you could earn
                 </h2>
                 <p className="mt-3 text-sm leading-7 text-slate-600">
-                  Adjust the charger class and amount to preview the existing estimated-return
-                  model. All yield, risk, and return figures are illustrative assumptions, not
-                  verified performance, an available investment offer, or a promise of future
-                  returns. This website does not accept investments or payments.
+                  Choose a ZipAsset charger, estimate daily traffic and adjust your tariff and power cost
+                  to preview monthly revenue, net profit and break-even time. Estimates are illustrative
+                  assumptions, not verified performance or a promise of future earnings.
                 </p>
               </div>
 

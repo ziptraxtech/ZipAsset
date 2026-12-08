@@ -245,6 +245,8 @@ export const segments = [
     id: "charger-6kw-ac",
     name: "6 kW DC Charger",
     power: "6 kW",
+    price: 139999,
+    priceLabel: "Blaze DC 6 kW",
     site: "Homes, apartment parking and workplace bays",
     useCase: "Overnight DC charging",
     description:
@@ -265,12 +267,14 @@ export const segments = [
   },
   {
     id: "charger-12kw-ac",
-    name: "12 kW DC Charger",
-    power: "12 kW",
+    name: "11 kW AC Charger",
+    power: "11 kW",
+    price: 34999,
+    priceLabel: "Blaze AC 11 kW",
     site: "Hotels, offices and premium destination parking",
-    useCase: "Destination DC charging",
+    useCase: "Destination AC charging",
     description:
-      "A higher-capacity DC charger suited to destination locations where drivers stay for multiple hours and operators want more daily throughput.",
+      "A higher-capacity AC charger suited to destination locations where drivers stay for multiple hours and operators want more daily throughput.",
     features: ["Balanced charging power", "Good fit for destination parking", "Designed for destination charging"],
     risk: "Low Risk",
     riskLevel: "Low",
@@ -289,6 +293,8 @@ export const segments = [
     id: "charger-30kw",
     name: "30 kW Urban Fast Charger",
     power: "30 kW",
+    price: 369999,
+    priceLabel: "Lightning DC 30 kW",
     site: "Retail parking, cafes and office parks",
     useCase: "Short dwell-time charging",
     description:
@@ -311,6 +317,8 @@ export const segments = [
     id: "charger-60kw",
     name: "60 kW Retail Fast Charger",
     power: "60 kW",
+    price: 639999,
+    priceLabel: "Lightning DC 60 kW",
     site: "Shopping malls, hotels and commercial centers",
     useCase: "Peak-hour retail charging",
     description:
@@ -333,6 +341,8 @@ export const segments = [
     id: "charger-120kw",
     name: "120 kW Highway Fast Charger",
     power: "120 kW",
+    price: 889999,
+    priceLabel: "Lightning DC 120 kW",
     site: "Highway service plazas and premium city corridors",
     useCase: "Intercity travel charging",
     description:
@@ -355,6 +365,8 @@ export const segments = [
     id: "charger-240kw",
     name: "240 kW Flagship Charger",
     power: "240 kW",
+    price: 1399999,
+    priceLabel: "Lightning DC 240 kW",
     site: "Anchor fleet depots and major destination hubs",
     useCase: "Heavy-duty fleet and premium charging",
     description:
