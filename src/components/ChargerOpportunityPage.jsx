@@ -75,6 +75,18 @@ function ChargerOpportunityPage({ segment, onBackToMarketplace, onOpenSimulator 
                   Compare other chargers
                 </button>
               </div>
+
+              <div className="mt-5 flex w-fit items-center gap-3 rounded-2xl border border-emerald-100 bg-emerald-50/80 px-4 py-3">
+                <div>
+                  <div className="text-[10px] font-bold uppercase tracking-[0.18em] text-emerald-600">
+                    Price
+                  </div>
+                  <div className="mt-1 text-xs font-semibold text-emerald-800">{segment.priceLabel}</div>
+                </div>
+                <div className="border-l border-emerald-200 pl-3 text-xl font-black text-slate-950">
+                  ₹{segment.price.toLocaleString("en-IN")}
+                </div>
+              </div>
             </div>
 
             <div className="glass-card rounded-[26px] p-4 sm:rounded-[32px] sm:p-5">

@@ -1,5 +1,5 @@
 function SegmentCard({ segment, onEnquire }) {
-  const chargerType = segment.power.includes("kW AC") ? "AC" : "DC";
+  const chargerType = segment.priceLabel?.includes("AC") ? "AC" : "DC";
   const typeClass = chargerType === "AC" ? "mkt-type-ac" : "mkt-type-dc";
 
   return (
@@ -49,6 +49,19 @@ function SegmentCard({ segment, onEnquire }) {
         <div className="mt-3 rounded-xl border border-blue-100/80 bg-blue-50/60 px-3 py-2.5">
           <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-blue-500">Use case</div>
           <p className="mt-1 text-xs font-semibold leading-5 text-blue-800">{segment.useCase}</p>
+        </div>
+
+        {/* Charger price */}
+        <div className="mt-2 flex items-end justify-between gap-3 rounded-xl border border-emerald-100 bg-emerald-50/70 px-3 py-2.5">
+          <div>
+            <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-600">
+              Price
+            </div>
+            <p className="mt-1 text-[11px] font-semibold text-emerald-800">{segment.priceLabel}</p>
+          </div>
+          <div className="text-right text-lg font-black tracking-[-0.03em] text-slate-950">
+            ₹{segment.price.toLocaleString("en-IN")}
+          </div>
         </div>
 
         {/* Suitable locations */}
